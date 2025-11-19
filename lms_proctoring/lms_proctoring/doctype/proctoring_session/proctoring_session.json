@@ -1,0 +1,168 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:SESSION-{exam}-{#####}",
+ "creation": "2024-01-01 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "session_details",
+  "exam",
+  "student",
+  "student_name",
+  "column_break_2",
+  "start_time",
+  "end_time",
+  "status",
+  "section_break_3",
+  "monitoring_data",
+  "total_violations",
+  "face_not_detected",
+  "multiple_faces",
+  "tab_switches",
+  "column_break_4",
+  "snapshots_captured",
+  "last_snapshot_time",
+  "session_data",
+  "system_info"
+ ],
+ "fields": [
+  {
+   "fieldname": "session_details",
+   "fieldtype": "Section Break",
+   "label": "Session Details"
+  },
+  {
+   "fieldname": "exam",
+   "fieldtype": "Link",
+   "label": "Exam",
+   "options": "Proctored Exam",
+   "reqd": 1
+  },
+  {
+   "fieldname": "student",
+   "fieldtype": "Link",
+   "label": "Student",
+   "options": "User",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "student.full_name",
+   "fieldname": "student_name",
+   "fieldtype": "Data",
+   "label": "Student Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "start_time",
+   "fieldtype": "Datetime",
+   "label": "Start Time"
+  },
+  {
+   "fieldname": "end_time",
+   "fieldtype": "Datetime",
+   "label": "End Time"
+  },
+  {
+   "default": "Active",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Active\nCompleted\nTerminated\nSuspended"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Monitoring Data"
+  },
+  {
+   "default": "0",
+   "fieldname": "total_violations",
+   "fieldtype": "Int",
+   "label": "Total Violations"
+  },
+  {
+   "default": "0",
+   "fieldname": "face_not_detected",
+   "fieldtype": "Int",
+   "label": "Face Not Detected"
+  },
+  {
+   "default": "0",
+   "fieldname": "multiple_faces",
+   "fieldtype": "Int",
+   "label": "Multiple Faces"
+  },
+  {
+   "default": "0",
+   "fieldname": "tab_switches",
+   "fieldtype": "Int",
+   "label": "Tab Switches"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "snapshots_captured",
+   "fieldtype": "Int",
+   "label": "Snapshots Captured"
+  },
+  {
+   "fieldname": "last_snapshot_time",
+   "fieldtype": "Datetime",
+   "label": "Last Snapshot Time"
+  },
+  {
+   "fieldname": "session_data",
+   "fieldtype": "Long Text",
+   "label": "Session Data"
+  },
+  {
+   "fieldname": "system_info",
+   "fieldtype": "JSON",
+   "label": "System Info"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "LMS Proctoring",
+ "name": "Proctoring Session",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Instructor",
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

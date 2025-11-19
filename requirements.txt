@@ -1,0 +1,4 @@
+frappe
+opencv-python-headless
+pillow
+numpy

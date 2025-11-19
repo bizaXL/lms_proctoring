@@ -1,0 +1,202 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:EXAM-{####}",
+ "creation": "2024-01-01 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "exam_details",
+  "course",
+  "quiz",
+  "exam_title",
+  "column_break_2",
+  "start_time",
+  "end_time",
+  "duration",
+  "section_break_3",
+  "proctoring_settings",
+  "enable_camera",
+  "enable_screen_recording",
+  "face_detection",
+  "multiple_face_detection",
+  "column_break_4",
+  "tab_switch_detection",
+  "max_violations",
+  "auto_submit_on_violation",
+  "section_break_5",
+  "status",
+  "total_students",
+  "active_sessions",
+  "completed_sessions"
+ ],
+ "fields": [
+  {
+   "fieldname": "exam_details",
+   "fieldtype": "Section Break",
+   "label": "Exam Details"
+  },
+  {
+   "fieldname": "course",
+   "fieldtype": "Link",
+   "label": "Course",
+   "options": "LMS Course",
+   "reqd": 1
+  },
+  {
+   "fieldname": "quiz",
+   "fieldtype": "Link",
+   "label": "Quiz",
+   "options": "LMS Quiz",
+   "reqd": 1
+  },
+  {
+   "fieldname": "exam_title",
+   "fieldtype": "Data",
+   "label": "Exam Title",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "start_time",
+   "fieldtype": "Datetime",
+   "label": "Start Time",
+   "reqd": 1
+  },
+  {
+   "fieldname": "end_time",
+   "fieldtype": "Datetime",
+   "label": "End Time",
+   "reqd": 1
+  },
+  {
+   "fieldname": "duration",
+   "fieldtype": "Int",
+   "label": "Duration (minutes)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Proctoring Settings"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_camera",
+   "fieldtype": "Check",
+   "label": "Enable Camera"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_screen_recording",
+   "fieldtype": "Check",
+   "label": "Enable Screen Recording"
+  },
+  {
+   "default": "1",
+   "fieldname": "face_detection",
+   "fieldtype": "Check",
+   "label": "Face Detection"
+  },
+  {
+   "default": "1",
+   "fieldname": "multiple_face_detection",
+   "fieldtype": "Check",
+   "label": "Multiple Face Detection"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "tab_switch_detection",
+   "fieldtype": "Check",
+   "label": "Tab Switch Detection"
+  },
+  {
+   "default": "3",
+   "fieldname": "max_violations",
+   "fieldtype": "Int",
+   "label": "Max Violations Allowed"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_submit_on_violation",
+   "fieldtype": "Check",
+   "label": "Auto Submit on Max Violations"
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Status"
+  },
+  {
+   "default": "Scheduled",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Scheduled\nActive\nCompleted\nCancelled"
+  },
+  {
+   "fieldname": "total_students",
+   "fieldtype": "Int",
+   "label": "Total Students",
+   "read_only": 1
+  },
+  {
+   "fieldname": "active_sessions",
+   "fieldtype": "Int",
+   "label": "Active Sessions",
+   "read_only": 1
+  },
+  {
+   "fieldname": "completed_sessions",
+   "fieldtype": "Int",
+   "label": "Completed Sessions",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "LMS Proctoring",
+ "name": "Proctored Exam",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Instructor",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

@@ -1,0 +1,87 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ exam.exam_title }}{% endblock %}
+
+{% block page_content %}
+<div class="proctored-exam-page">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="exam-header" style="margin: 20px 0;">
+                    <h2>{{ exam.exam_title }}</h2>
+                    <p class="text-muted">Duration: {{ exam.duration }} minutes</p>
+                </div>
+                
+                <div class="exam-instructions card" style="margin-bottom: 20px; padding: 20px;">
+                    <h4>Proctoring Instructions</h4>
+                    <ul>
+                        {% if settings.enable_camera %}
+                        <li>Your webcam will record throughout the exam</li>
+                        {% endif %}
+                        <li>Do not switch tabs or minimize the window</li>
+                        <li>Do not use any external resources</li>
+                        <li>Maximum violations allowed: {{ settings.max_violations }}</li>
+                        <li>Ensure you are in a well-lit, quiet environment</li>
+                        <li>Keep your face visible to the camera at all times</li>
+                    </ul>
+                    
+                    <div class="alert alert-warning">
+                        <strong>Warning:</strong> Any violation of exam rules will be logged and may result in exam termination.
+                    </div>
+                    
+                    <button class="btn btn-primary btn-lg" id="start-exam-btn">
+                        I Understand, Start Exam
+                    </button>
+                </div>
+                
+                <div id="exam-content" style="display: none;">
+                    <!-- Quiz content will be loaded here -->
+                    <div id="quiz-container"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    {% include "templates/includes/proctoring_exam.html" %}
+</div>
+
+<script>
+document.getElementById('start-exam-btn').addEventListener('click', function() {
+    // Request fullscreen
+    document.documentElement.requestFullscreen().then(() => {
+        document.querySelector('.exam-instructions').style.display = 'none';
+        document.getElementById('exam-content').style.display = 'block';
+        
+        // Load quiz content
+        loadQuizContent();
+    }).catch(err => {
+        frappe.msgprint('Please allow fullscreen mode to start the exam');
+    });
+});
+
+function loadQuizContent() {
+    // Load the actual quiz from Frappe LMS
+    frappe.call({
+        method: 'frappe.client.get',
+        args: {
+            doctype: 'LMS Quiz',
+            name: '{{ exam.quiz }}'
+        },
+        callback: function(r) {
+            if (r.message) {
+                // Render quiz questions
+                renderQuiz(r.message);
+            }
+        }
+    });
+}
+
+function renderQuiz(quiz) {
+    // Implement quiz rendering logic here
+    // This will integrate with your existing Frappe LMS quiz system
+    const container = document.getElementById('quiz-container');
+    container.innerHTML = '<h3>' + quiz.title + '</h3>';
+    // Add your quiz rendering code
+}
+</script>
+{% endblock %}

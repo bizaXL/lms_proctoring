@@ -1,0 +1,21 @@
+<div class="proctoring-container">
+    <div class="proctoring-video-wrapper">
+        <video id="proctoring-video" autoplay playsinline></video>
+        <div class="proctoring-status recording">
+            <i class="fa fa-circle"></i> Recording
+        </div>
+        <div class="proctoring-controls">
+            <div class="violation-counter" id="violation-count">
+                Violations: 0
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    window.proctoringConfig = {
+        enabled: true,
+        examId: "{{ exam_id }}",
+        sessionId: "{{ session_id }}"
+    };
+</script>
